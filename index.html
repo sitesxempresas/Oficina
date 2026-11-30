@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1426 Oficina Mecânica | Curitiba - Sítio Cercado</title>
+    <title>1426 Oficina Mecânica | Sítio Cercado - Curitiba, PR</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome CDN para ícones -->
@@ -11,7 +12,7 @@
     <!-- Google Fonts: Inter & Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -20,11 +21,11 @@
                     colors: {
                         brand: {
                             orange: '#FF5500',
-                            orangeDark: '#E64A00',
+                            orangeDark: '#D94600',
                             orangeLight: '#FF7733',
                             dark: '#0F0F11',
                             card: '#18181C',
-                            border: '#282830'
+                            border: '#2A2A32'
                         }
                     },
                     fontFamily: {
@@ -35,546 +36,789 @@
             }
         }
     </script>
+
     <style>
+        /* Gradiente mecânico laranja característico da marca */
         .gradient-orange {
-            background: linear-gradient(135deg, #FF5500 0%, #CC3300 100%);
+            background: linear-gradient(135deg, #FF5500 0%, #C83700 100%);
         }
+        /* Brilho sutil em laranja */
         .glow-orange {
-            box-shadow: 0 0 25px rgba(255, 85, 0, 0.35);
+            box-shadow: 0 10px 30px -5px rgba(255, 85, 0, 0.35);
         }
+        /* Grade sutil de fundo */
         .bg-grid-pattern {
-            background-size: 30px 30px;
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
         }
     </style>
 </head>
 <body class="bg-brand-dark text-gray-100 font-sans antialiased selection:bg-brand-orange selection:text-white">
 
-    <!-- HEADER / NAVIGATION -->
-    <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Logo Customizado baseado na faixada da imagem -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="relative w-12 h-12 flex items-center justify-center bg-brand-orange/10 border border-brand-orange/30 rounded-xl group-hover:border-brand-orange transition-all">
-                    <svg class="w-8 h-8 text-brand-orange" viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="4">
-                        <!-- Silhueta estilizada de carro com chave mecânica -->
-                        <path d="M5,35 Q20,35 30,20 Q50,10 70,20 Q85,35 95,35" stroke-linecap="round"/>
-                        <path d="M15,35 L85,35" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <!-- 1. BARRA DE NAVEGAÇÃO FIXA RESPONSIVA -->
+    <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Marca / Logo -->
+            <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+                <div class="w-11 h-11 rounded-xl bg-brand-orange/15 border border-brand-orange/40 flex items-center justify-center text-brand-orange group-hover:border-brand-orange transition-colors">
+                    <svg class="w-7 h-7" viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="4.5" aria-hidden="true">
+                        <path d="M6,34 Q20,34 31,20 Q50,10 69,20 Q82,34 94,34" stroke-linecap="round" />
+                        <path d="M16,34 L84,34" stroke-linecap="round" />
                     </svg>
                 </div>
-                <div class="flex flex-col">
-                    <span class="font-heading text-2xl font-black tracking-wider text-white group-hover:text-brand-orange transition-colors">
+                <div class="leading-tight">
+                    <span class="block font-heading text-xl sm:text-2xl font-black tracking-wider text-white group-hover:text-brand-orange transition-colors">
                         1426
                     </span>
-                    <span class="text-xs uppercase tracking-widest font-semibold text-brand-orange">
+                    <span class="block text-[11px] font-bold uppercase tracking-widest text-brand-orange">
                         Oficina Mecânica
                     </span>
                 </div>
             </a>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                <a href="#express" class="text-gray-300 hover:text-brand-orange transition-colors">Serviço Express</a>
-                <a href="#avaliacoes" class="text-gray-300 hover:text-brand-orange transition-colors">Avaliações (5.0★)</a>
+            <!-- Links de navegação desktop -->
+            <nav aria-label="Navegação principal" class="hidden lg:flex items-center space-x-7 text-sm font-medium">
+                <a href="#inicio" class="text-gray-300 hover:text-brand-orange transition-colors">Início</a>
+                <a href="#express" class="text-gray-300 hover:text-brand-orange transition-colors">Atendimento Express</a>
+                <a href="#avaliacoes" class="text-gray-300 hover:text-brand-orange transition-colors">Avaliações</a>
+                <a href="#orcamento" class="text-gray-300 hover:text-brand-orange transition-colors">Orçamento Rápido</a>
                 <a href="#localizacao" class="text-gray-300 hover:text-brand-orange transition-colors">Localização</a>
-                <a href="#contato" class="text-gray-300 hover:text-brand-orange transition-colors">Contato</a>
             </nav>
 
-            <!-- CTA Call Button -->
-            <div class="hidden sm:flex items-center gap-4">
-                <a href="https://wa.me/5541988660131?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento." target="_blank" 
-                   class="gradient-orange text-white font-bold px-5 py-2.5 rounded-xl shadow-lg hover:brightness-110 transition-all flex items-center gap-2">
-                    <i class="fa-brands me-1 fa-whatsapp text-lg"></i>
-                    (41) 98866-0131
+            <!-- Botão direto WhatsApp desktop/tablet -->
+            <div class="hidden sm:flex items-center">
+                <a href="https://wa.me/5541988660131?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%201426%20Oficina%20Mec%C3%A2nica."
+                   target="_blank" rel="noopener noreferrer"
+                   class="gradient-orange text-white font-bold text-sm px-4 py-2.5 rounded-xl hover:brightness-110 transition-all flex items-center gap-2 shadow-md">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>(41) 98866-0131</span>
                 </a>
             </div>
 
-            <!-- Mobile menu button -->
-            <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-300 hover:text-white focus:outline-none">
-                <i class="fa-solid fa-bars text-2xl"></i>
+            <!-- Botão menu mobile -->
+            <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"
+                    class="lg:hidden p-2.5 rounded-xl bg-brand-card border border-brand-border text-gray-200 hover:text-brand-orange transition-colors">
+                <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
             </button>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-card border-b border-brand-border px-4 pt-2 pb-6 space-y-3">
-            <a href="#express" class="block py-2 text-gray-200 hover:text-brand-orange">Serviço Express</a>
-            <a href="#avaliacoes" class="block py-2 text-gray-200 hover:text-brand-orange">Avaliações (5.0★)</a>
-            <a href="#localizacao" class="block py-2 text-gray-200 hover:text-brand-orange">Localização</a>
-            <a href="https://wa.me/5541988660131" target="_blank" class="w-full mt-2 gradient-orange text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2">
-                <i class="fa-brands fa-whatsapp text-lg"></i> Falar pelo WhatsApp
-            </a>
+        <!-- Menu mobile expansível -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-card border-b border-brand-border px-4 pt-2 pb-6 space-y-2">
+            <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Início</a>
+            <a href="#express" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Atendimento Express</a>
+            <a href="#avaliacoes" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Avaliações (5,0 ★)</a>
+            <a href="#orcamento" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Orçamento Rápido</a>
+            <a href="#localizacao" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Localização</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5541988660131?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%201426%20Oficina%20Mec%C3%A2nica."
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full gradient-orange text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Chamar no WhatsApp • (41) 98866-0131</span>
+                </a>
+            </div>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="relative bg-grid-pattern py-16 md:py-24 overflow-hidden border-b border-brand-border">
-        <!-- Glow accents -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section id="inicio" class="relative bg-grid-pattern py-16 sm:py-24 overflow-hidden border-b border-brand-border">
+            <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Hero Text -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-orange/10 border border-brand-orange/30 text-brand-orange text-xs sm:text-sm font-semibold tracking-wide">
-                        <i class="fa-solid fa-star text-amber-400"></i>
-                        <span>Nota 5.0 no Google Maps • 74 Avaliações</span>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Coluna de texto principal -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-1.5 rounded-full bg-brand-orange/15 border border-brand-orange/40 text-brand-orange text-xs sm:text-sm font-bold">
+                            <i class="fa-solid fa-star text-amber-400"></i>
+                            <span>5,0 no Google Maps (74 avaliações)</span>
+                            <span class="text-gray-500">•</span>
+                            <span class="text-gray-200">Sítio Cercado, Curitiba - PR</span>
+                        </div>
+
+                        <h1 class="font-heading text-4xl sm:text-5xl xl:text-6xl font-black uppercase text-white tracking-tight leading-[1.08]">
+                            1426 Oficina Mecânica —
+                            <span class="block text-brand-orange mt-1">Atendimentos Express</span>
+                        </h1>
+
+                        <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Contamos com <strong class="text-white font-semibold">um elevador exclusivo só para serviços express</strong>, unindo <strong class="text-white font-semibold">praticidade</strong>, <strong class="text-white font-semibold">rapidez</strong> e <strong class="text-white font-semibold">qualidade de sempre</strong> no Sítio Cercado, em Curitiba.
+                        </p>
+
+                        <!-- Botões de ação -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                            <a href="#orcamento"
+                               class="gradient-orange text-white font-bold text-base sm:text-lg px-7 py-4 rounded-xl glow-orange hover:brightness-110 transition-all flex items-center justify-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Montar Orçamento no WhatsApp</span>
+                            </a>
+                            <a href="#express"
+                               class="bg-brand-card hover:bg-brand-border text-white font-semibold text-base sm:text-lg px-7 py-4 rounded-xl border border-brand-border transition-colors flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-bolt text-brand-orange"></i>
+                                <span>Ver Elevador Express</span>
+                            </a>
+                        </div>
+
+                        <!-- Informações rápidas baseadas nas imagens -->
+                        <div class="pt-5 border-t border-brand-border/70 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-300">
+                            <div class="flex items-center justify-center lg:justify-start gap-2 bg-brand-card/70 border border-brand-border/70 px-3.5 py-2.5 rounded-xl">
+                                <i class="fa-solid fa-elevator text-brand-orange"></i>
+                                <span>Elevador exclusivo express</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start gap-2 bg-brand-card/70 border border-brand-border/70 px-3.5 py-2.5 rounded-xl">
+                                <i class="fa-regular fa-clock text-brand-orange"></i>
+                                <span>Abre seg. às 08:00</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start gap-2 bg-brand-card/70 border border-brand-border/70 px-3.5 py-2.5 rounded-xl">
+                                <i class="fa-solid fa-phone text-brand-orange"></i>
+                                <span>(41) 98866-0131</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-black uppercase text-white leading-tight">
-                        Manutenção Automotiva com <span class="text-transparent bg-clip-text gradient-orange">Excelência e Rapidez</span>
-                    </h1>
+                    <!-- Coluna visual de resumo da oficina -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-7 shadow-2xl space-y-6">
+                            <div class="flex items-center justify-between pb-4 border-b border-brand-border">
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-brand-orange font-bold">Destaque Oficial</p>
+                                    <h2 class="font-heading text-xl font-black text-white mt-0.5">ATENDIMENTOS EXPRESS</h2>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-orange/15 text-brand-orange border border-brand-orange/30">
+                                    Elevador Exclusivo
+                                </span>
+                            </div>
 
-                    <p class="text-gray-300 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 font-light">
-                        Referência em reparos mecânicos no Sítio Cercado, Curitiba. Diagnósticos precisos, mecânicos competentes e atendimento transparente.
+                            <p class="text-gray-300 text-sm leading-relaxed bg-brand-dark/90 p-4 rounded-xl border-l-4 border-brand-orange">
+                                “Um elevador exclusivo só para serviços express”
+                            </p>
+
+                            <div class="grid grid-cols-3 gap-3 text-center">
+                                <div class="bg-brand-dark p-3 rounded-xl border border-brand-border">
+                                    <i class="fa-solid fa-check-double text-brand-orange text-lg mb-1.5"></i>
+                                    <p class="text-[11px] sm:text-xs font-extrabold uppercase text-white">Praticidade</p>
+                                </div>
+                                <div class="bg-brand-dark p-3 rounded-xl border border-brand-border">
+                                    <i class="fa-solid fa-gauge-high text-brand-orange text-lg mb-1.5"></i>
+                                    <p class="text-[11px] sm:text-xs font-extrabold uppercase text-white">Rapidez</p>
+                                </div>
+                                <div class="bg-brand-dark p-3 rounded-xl border border-brand-border">
+                                    <i class="fa-solid fa-shield-check text-brand-orange text-lg mb-1.5"></i>
+                                    <p class="text-[11px] sm:text-xs font-extrabold uppercase text-white leading-tight">Qualidade de Sempre</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-brand-dark rounded-xl p-4 border border-brand-border space-y-2 text-sm">
+                                <div class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-location-dot text-brand-orange mt-1"></i>
+                                    <div>
+                                        <p class="text-white font-semibold">R. Clevelândia, 07 - Sítio Cercado</p>
+                                        <p class="text-xs text-gray-400">Curitiba - PR, 85530-000 • Plus Code: FP7J+97</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2.5 pt-1 text-xs text-gray-400">
+                                    <i class="fa-solid fa-wheelchair text-brand-orange"></i>
+                                    <span>Oficina mecânica • Acessível</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEÇÃO DEDICADA AO ATENDIMENTO EXPRESS -->
+        <section id="express" class="py-20 bg-brand-card border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="max-w-3xl mx-auto text-center space-y-4 mb-14">
+                    <span class="inline-block px-4 py-1.5 rounded-md bg-brand-orange text-white font-black text-xs uppercase tracking-widest">
+                        Atendimentos Express
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black uppercase text-white">
+                        Um elevador exclusivo só para serviços express
+                    </h2>
+                    <p class="text-gray-300 text-base sm:text-lg">
+                        Organização pensada para atender o seu veículo com agilidade no dia a dia sem abrir mão do padrão da <strong class="text-white">1426 Oficina Mecânica</strong>.
                     </p>
-
-                    <!-- CTA Group -->
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
-                        <a href="https://wa.me/5541988660131?text=Olá!%20Gostaria%20de%20agendar%20uma%20revisão." target="_blank" 
-                           class="gradient-orange text-white text-lg font-bold px-8 py-4 rounded-xl shadow-xl hover:scale-[1.02] transition-transform flex items-center justify-center gap-3 glow-orange">
-                            <i class="fa-brands fa-whatsapp text-xl"></i>
-                            Solicitar Orçamento
-                        </a>
-                        <a href="#express" 
-                           class="bg-brand-card hover:bg-brand-border text-white text-lg font-semibold px-8 py-4 rounded-xl border border-brand-border transition-colors flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-bolt text-brand-orange"></i>
-                            Conhecer Serviço Express
-                        </a>
-                    </div>
-
-                    <!-- Quick Highlights -->
-                    <div class="pt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-brand-border/60 max-w-xl mx-auto lg:mx-0">
-                        <div class="flex items-center gap-2 justify-center lg:justify-start text-gray-300 text-sm">
-                            <i class="fa-solid fa-circle-check text-brand-orange"></i>
-                            <span>Equipe Especializada</span>
-                        </div>
-                        <div class="flex items-center gap-2 justify-center lg:justify-start text-gray-300 text-sm">
-                            <i class="fa-solid fa-circle-check text-brand-orange"></i>
-                            <span>Elevador Express</span>
-                        </div>
-                        <div class="flex items-center gap-2 justify-center lg:justify-start text-gray-300 text-sm col-span-2 sm:col-span-1">
-                            <i class="fa-solid fa-circle-check text-brand-orange"></i>
-                            <span>Sítio Cercado - PR</span>
-                        </div>
-                    </div>
                 </div>
 
-                <!-- Hero Visual / Badge Card -->
-                <div class="lg:col-span-5 relative">
-                    <div class="relative rounded-2xl bg-brand-card border border-brand-border p-6 shadow-2xl overflow-hidden">
-                        <!-- Decorative Header -->
-                        <div class="flex items-center justify-between pb-6 border-b border-brand-border">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg gradient-orange flex items-center justify-center text-white font-bold">
-                                    <i class="fa-solid fa-wrench"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-white">1426 Oficina Mecânica</h3>
-                                    <p class="text-xs text-gray-400">Curitiba - PR</p>
-                                </div>
-                            </div>
-                            <span class="flex h-3 w-3 relative">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                            </span>
-                        </div>
+                <!-- 3 Cards: Praticidade, Rapidez e Qualidade de Sempre -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
 
-                        <!-- Card Content Features -->
-                        <div class="py-6 space-y-4">
-                            <div class="p-4 rounded-xl bg-brand-dark/80 border border-brand-border flex items-start gap-4">
-                                <div class="p-2.5 rounded-lg bg-brand-orange/10 text-brand-orange">
-                                    <i class="fa-solid fa-shield-halved text-xl"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-white text-sm">Serviço Garantido</h4>
-                                    <p class="text-xs text-gray-400 mt-0.5">Solução definitiva para problemas mecânicos complexos que outros não resolveram.</p>
-                                </div>
+                    <!-- Card 1: Praticidade -->
+                    <article class="bg-brand-dark rounded-2xl p-7 border border-brand-border hover:border-brand-orange transition-all flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
                             </div>
-
-                            <div class="p-4 rounded-xl bg-brand-dark/80 border border-brand-border flex items-start gap-4">
-                                <div class="p-2.5 rounded-lg bg-brand-orange/10 text-brand-orange">
-                                    <i class="fa-solid fa-stopwatch text-xl"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-white text-sm">Sem Espera Desnecessária</h4>
-                                    <p class="text-xs text-gray-400 mt-0.5">Elevador dedicado exclusivamente para trocas rápidas e revisões express.</p>
-                                </div>
-                            </div>
+                            <h3 class="font-heading text-xl font-black uppercase text-brand-orange tracking-wide">
+                                Praticidade
+                            </h3>
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Fluxo direto no elevador exclusivo destinado aos atendimentos express, tornando o cuidado com o seu veículo simples e objetivo.
+                            </p>
                         </div>
-
-                        <!-- Google Rating Banner Inside Card -->
-                        <div class="p-4 rounded-xl gradient-orange text-white flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-medium text-orange-100 uppercase tracking-wider">Classificação Google</p>
-                                <p class="text-2xl font-black">5.0 / 5.0 ★★★★★</p>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-bold">74 Avaliações</span>
-                            </div>
+                        <div class="mt-6 pt-4 border-t border-brand-border/70 text-xs text-gray-400 flex items-center justify-between">
+                            <span>1426 Oficina Mecânica</span>
+                            <span class="text-brand-orange font-semibold">Serviço Express</span>
                         </div>
-                    </div>
+                    </article>
+
+                    <!-- Card 2: Rapidez -->
+                    <article class="bg-brand-dark rounded-2xl p-7 border-2 border-brand-orange/60 glow-orange flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl gradient-orange flex items-center justify-center text-white text-xl">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-black uppercase text-brand-orange tracking-wide">
+                                Rapidez
+                            </h3>
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Ter um elevador exclusivo só para serviços express evita filas desnecessárias e agiliza o atendimento para quem precisa de rapidez.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-brand-border/70 text-xs text-gray-400 flex items-center justify-between">
+                            <span>Elevador Exclusivo</span>
+                            <span class="text-brand-orange font-semibold">(41) 98866-0131</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Qualidade de Sempre -->
+                    <article class="bg-brand-dark rounded-2xl p-7 border border-brand-border hover:border-brand-orange transition-all flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-black uppercase text-brand-orange tracking-wide">
+                                Qualidade de Sempre
+                            </h3>
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                O mesmo comprometimento, atenção e capricho da equipe que mantém a nota <strong class="text-white">5,0</strong> com <strong class="text-white">74 avaliações</strong> no Google Maps.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-brand-border/70 text-xs text-gray-400 flex items-center justify-between">
+                            <span>Nota 5,0 ★ (74 avaliações)</span>
+                            <span class="text-amber-400 font-semibold">★★★★★</span>
+                        </div>
+                    </article>
+
                 </div>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- HIGHLIGHT SECTION: ATENDIMENTOS EXPRESS (FOTO 2) -->
-    <section id="express" class="py-20 bg-brand-card relative border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="bg-gradient-to-r from-brand-dark to-brand-card border-2 border-brand-orange/40 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-                
-                <!-- Background Accent -->
-                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-orange/10 rounded-full blur-3xl"></div>
+        <!-- 4. SEÇÃO DE ORÇAMENTO / AGENDAMENTO RÁPIDO NO WHATSAPP -->
+        <section id="orcamento" class="py-20 bg-brand-dark border-b border-brand-border">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    
-                    <!-- Main Text Column -->
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span class="text-brand-orange text-xs font-extrabold uppercase tracking-widest">
+                        WhatsApp • (41) 98866-0131
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black text-white">
+                        Orçamento / Agendamento Rápido
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Preencha os dados abaixo para montar automaticamente uma mensagem pronta para o WhatsApp da <strong class="text-gray-200">1426 Oficina Mecânica</strong>.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8 shadow-2xl">
+
+                    <!-- Formulário interativo -->
+                    <form id="whatsapp-quote-form" class="lg:col-span-7 space-y-5">
+                        <div>
+                            <label for="cliente-nome" class="block text-sm font-semibold text-gray-200 mb-2">
+                                Seu nome
+                            </label>
+                            <input id="cliente-nome" type="text" placeholder="Ex.: Lucas Almeida"
+                                   class="w-full rounded-xl bg-brand-dark border border-brand-border focus:border-brand-orange focus:outline-none px-4 py-3 text-white placeholder-gray-500 text-sm transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="cliente-veiculo" class="block text-sm font-semibold text-gray-200 mb-2">
+                                Veículo (modelo / ano)
+                            </label>
+                            <input id="cliente-veiculo" type="text" placeholder="Ex.: Volkswagen Gol 2018"
+                                   class="w-full rounded-xl bg-brand-dark border border-brand-border focus:border-brand-orange focus:outline-none px-4 py-3 text-white placeholder-gray-500 text-sm transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="tipo-atendimento" class="block text-sm font-semibold text-gray-200 mb-2">
+                                Tipo de atendimento
+                            </label>
+                            <select id="tipo-atendimento"
+                                    class="w-full rounded-xl bg-brand-dark border border-brand-border focus:border-brand-orange focus:outline-none px-4 py-3 text-white text-sm transition-colors">
+                                <option value="Atendimento Express">Atendimento Express (Elevador exclusivo para serviços express)</option>
+                                <option value="Avaliação/Serviço Geral">Avaliação / Serviço Geral</option>
+                                <option value="Dúvidas">Dúvidas</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="cliente-observacao" class="block text-sm font-semibold text-gray-200 mb-2">
+                                Detalhes ou observação (opcional)
+                            </label>
+                            <textarea id="cliente-observacao" rows="2" placeholder="Ex.: Gostaria de verificar o horário disponível a partir de segunda às 08:00."
+                                      class="w-full rounded-xl bg-brand-dark border border-brand-border focus:border-brand-orange focus:outline-none px-4 py-3 text-white placeholder-gray-500 text-sm transition-colors"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                            <a id="btn-enviar-whatsapp"
+                               href="https://wa.me/5541988660131"
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex-1 gradient-orange text-white font-bold py-3.5 px-6 rounded-xl glow-orange hover:brightness-110 transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Enviar no WhatsApp</span>
+                            </a>
+                            <button id="btn-copiar-mensagem" type="button"
+                                    class="bg-brand-dark hover:bg-brand-border text-gray-200 font-semibold py-3.5 px-5 rounded-xl border border-brand-border transition-colors flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-regular fa-copy text-brand-orange"></i>
+                                <span>Copiar texto</span>
+                            </button>
+                        </div>
+
+                        <p id="feedback-copia" class="hidden text-xs text-emerald-400 font-medium"></p>
+                    </form>
+
+                    <!-- Prévia da mensagem gerada -->
+                    <div class="lg:col-span-5 bg-brand-dark border border-brand-border rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-orange flex items-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> Prévia da Mensagem
+                                </span>
+                                <span class="text-xs text-gray-400">(41) 98866-0131</span>
+                            </div>
+
+                            <pre id="mensagem-previa" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-gray-200 leading-relaxed bg-brand-card/80 p-4 rounded-xl border border-brand-border/80"></pre>
+                        </div>
+
+                        <div class="text-xs text-gray-400 pt-2 border-t border-brand-border/70">
+                            A mensagem é atualizada automaticamente conforme você digita ou altera o tipo de atendimento.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SEÇÃO DE AVALIAÇÕES (5,0 ★ EM 74 AVALIAÇÕES) -->
+        <section id="avaliacoes" class="py-20 bg-brand-card border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                    <span class="text-brand-orange text-xs font-extrabold uppercase tracking-widest">
+                        Avaliações no Google Maps
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black text-white">
+                        5,0 de 5 estrelas em 74 avaliações
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Depoimentos reais de clientes exibidos nas imagens da <strong class="text-gray-200">1426 Oficina Mecânica</strong>.
+                    </p>
+                </div>
+
+                <!-- Resumo visual de 5 estrelas -->
+                <div class="max-w-xl mx-auto bg-brand-dark border border-brand-border rounded-2xl p-6 mb-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="text-center sm:text-left">
+                        <div class="flex items-baseline justify-center sm:justify-start gap-2">
+                            <span class="font-heading text-5xl font-black text-white">5,0</span>
+                            <span class="text-sm text-gray-400 font-semibold">/ 5</span>
+                        </div>
+                        <div class="text-amber-400 text-base mt-1 tracking-wider" aria-label="5 de 5 estrelas">
+                            ★★★★★
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1">74 avaliações no Google Maps</p>
+                    </div>
+
+                    <div class="w-full sm:w-64 space-y-2">
+                        <div class="flex items-center gap-2 text-xs text-gray-300">
+                            <span class="w-3 font-semibold">5</span>
+                            <div class="flex-1 h-2.5 rounded-full bg-brand-card overflow-hidden border border-brand-border">
+                                <div class="h-full w-full bg-amber-400 rounded-full"></div>
+                            </div>
+                            <span class="text-gray-400">100%</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 text-right">Avaliação média geral: 5,0 estrelas</p>
+                    </div>
+                </div>
+
+                <!-- 3 Avaliações reais das imagens -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+                    <!-- Avaliação 1 -->
+                    <blockquote class="bg-brand-dark border border-brand-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-brand-orange/60 transition-colors">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-amber-400 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-400 font-medium">Google Maps • 5,0</span>
+                            </div>
+                            <p class="text-gray-100 text-base leading-relaxed font-normal">
+                                “Nada a reclamar, indico pra quem precisar fazer qualquer serviço no seu veículo.”
+                            </p>
+                        </div>
+                        <footer class="mt-6 pt-4 border-t border-brand-border/70 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-brand-orange/20 text-brand-orange font-bold flex items-center justify-center text-sm">
+                                1
+                            </div>
+                            <span class="text-xs text-gray-400">Avaliação de cliente • 5,0 ★</span>
+                        </footer>
+                    </blockquote>
+
+                    <!-- Avaliação 2 -->
+                    <blockquote class="bg-brand-dark border border-brand-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-brand-orange/60 transition-colors">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-amber-400 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-400 font-medium">Google Maps • 5,0</span>
+                            </div>
+                            <p class="text-gray-100 text-base leading-relaxed font-normal">
+                                “Mecânicos super competentes ,muito atenciosos, bom profissionais.”
+                            </p>
+                        </div>
+                        <footer class="mt-6 pt-4 border-t border-brand-border/70 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-brand-orange/20 text-brand-orange font-bold flex items-center justify-center text-sm">
+                                2
+                            </div>
+                            <span class="text-xs text-gray-400">Avaliação de cliente • 5,0 ★</span>
+                        </footer>
+                    </blockquote>
+
+                    <!-- Avaliação 3 -->
+                    <blockquote class="bg-brand-dark border border-brand-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-brand-orange/60 transition-colors">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-amber-400 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-400 font-medium">Google Maps • 5,0</span>
+                            </div>
+                            <p class="text-gray-100 text-base leading-relaxed font-normal">
+                                “Já tinha levado meu carro em vários lugares e ninguém resolveu.”
+                            </p>
+                        </div>
+                        <footer class="mt-6 pt-4 border-t border-brand-border/70 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full gradient-orange text-white font-bold flex items-center justify-center text-sm">
+                                G
+                            </div>
+                            <span class="text-xs text-gray-400">Avaliação de cliente • 5,0 ★</span>
+                        </footer>
+                    </blockquote>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SEÇÃO DE LOCALIZAÇÃO E HORÁRIO -->
+        <section id="localizacao" class="py-20 bg-brand-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+                    <!-- Informações completas da oficina -->
                     <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-block bg-brand-orange text-white font-black text-xs uppercase px-4 py-1.5 rounded-md tracking-wider">
-                            Destaque Especial
-                        </div>
-                        
-                        <h2 class="font-heading text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
-                            Atendimentos <span class="text-brand-orange">Express</span>
-                        </h2>
-
-                        <div class="p-4 rounded-xl bg-brand-dark/90 border-l-4 border-brand-orange text-gray-200 font-medium text-lg">
-                            "Um elevador exclusivo só para serviços express"
-                        </div>
-
-                        <p class="text-gray-300">
-                            Entendemos que o seu tempo é precioso. Projetamos nossa estrutura com um elevador dedicado exclusivamente para atendimentos agilizados, garantindo que você volte a rodar com segurança o mais rápido possível.
-                        </p>
-
-                        <!-- Pillars: Praticidade, Rapidez, Qualidade de Sempre -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                            <div class="bg-brand-dark p-4 rounded-xl border border-brand-border text-center hover:border-brand-orange transition-colors">
-                                <div class="w-10 h-10 mx-auto mb-2 rounded-lg bg-brand-orange/10 flex items-center justify-center text-brand-orange">
-                                    <i class="fa-solid fa-hand-holding-hand text-xl"></i>
-                                </div>
-                                <h3 class="font-bold text-white text-sm uppercase tracking-wider">Praticidade</h3>
-                            </div>
-
-                            <div class="bg-brand-dark p-4 rounded-xl border border-brand-border text-center hover:border-brand-orange transition-colors">
-                                <div class="w-10 h-10 mx-auto mb-2 rounded-lg bg-brand-orange/10 flex items-center justify-center text-brand-orange">
-                                    <i class="fa-solid fa-bolt text-xl"></i>
-                                </div>
-                                <h3 class="font-bold text-white text-sm uppercase tracking-wider">Rapidez</h3>
-                            </div>
-
-                            <div class="bg-brand-dark p-4 rounded-xl border border-brand-border text-center hover:border-brand-orange transition-colors">
-                                <div class="w-10 h-10 mx-auto mb-2 rounded-lg bg-brand-orange/10 flex items-center justify-center text-brand-orange">
-                                    <i class="fa-solid fa-award text-xl"></i>
-                                </div>
-                                <h3 class="font-bold text-white text-sm uppercase tracking-wider">Qualidade de Sempre</h3>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Call To Action Box (Phone from Flyer) -->
-                    <div class="lg:col-span-5 flex flex-col items-center justify-center bg-brand-dark/90 p-8 rounded-2xl border border-brand-border text-center shadow-lg">
-                        <div class="w-16 h-16 rounded-full gradient-orange flex items-center justify-center text-white text-2xl mb-4 glow-orange">
-                            <i class="fa-solid fa-phone-volume"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Agende seu Atendimento Express</h3>
-                        <p class="text-gray-400 text-sm mb-6">Ligue ou envie uma mensagem direta para nossa equipe mecânica.</p>
-                        
-                        <a href="tel:41988660131" class="w-full bg-white hover:bg-gray-100 text-brand-dark font-black text-xl py-3.5 px-6 rounded-xl transition-all flex items-center justify-center gap-3">
-                            <i class="fa-solid fa-phone text-brand-orange"></i>
-                            (41) 98866-0131
-                        </a>
-                        <a href="https://wa.me/5541988660131?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20Atendimento%20Express." 
-                           target="_blank" 
-                           class="mt-3 text-xs text-gray-400 hover:text-brand-orange underline">
-                            Ou clique aqui para abrir o WhatsApp
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- PROVA SOCIAL / AVALIAÇÕES GOOGLE (FOTO 1 & 3) -->
-    <section id="avaliacoes" class="py-20 bg-brand-dark border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <div class="inline-flex items-center gap-2 text-brand-orange font-semibold text-sm uppercase tracking-wider mb-2">
-                    <i class="fa-brands fa-google"></i> Avaliações Reais no Google Maps
-                </div>
-                <h2 class="font-heading text-3xl sm:text-4xl font-black text-white">
-                    Aprovado por quem utiliza nossos serviços
-                </h2>
-                <p class="text-gray-400 mt-4">
-                    Transparência e excelência comprovadas por 74 clientes que nos avaliaram com nota máxima.
-                </p>
-            </div>
-
-            <!-- Score Summary Card -->
-            <div class="bg-brand-card rounded-2xl border border-brand-border p-6 mb-12 max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-6">
-                    <div class="text-center">
-                        <span class="font-heading text-5xl font-black text-white">5.0</span>
-                        <div class="text-amber-400 text-sm mt-1">
-                            ★★★★★
-                        </div>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white">Resumo de avaliações</h4>
-                        <p class="text-xs text-gray-400">74 avaliações no Google Maps</p>
-                        <div class="w-32 bg-gray-700 h-2 rounded-full mt-2 overflow-hidden">
-                            <div class="bg-amber-400 h-full w-full"></div>
-                        </div>
-                    </div>
-                </div>
-                <a href="https://www.google.com/maps/place/1426+Oficina+Mec%C3%A2nica/@-25.5413349,-49.278508,17z" 
-                   target="_blank" 
-                   class="bg-brand-dark hover:bg-brand-border text-xs text-gray-300 font-semibold px-4 py-2.5 rounded-lg border border-brand-border transition-colors flex items-center gap-2">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver no Google
-                </a>
-            </div>
-
-            <!-- Testimonials Grid (Directly from Screenshot 1) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <!-- Depoimento 1 -->
-                <div class="bg-brand-card p-6 rounded-2xl border border-brand-border hover:border-brand-orange/50 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-1 text-amber-400 mb-4">
-                            ★★★★★
-                        </div>
-                        <p class="text-gray-200 italic font-light text-base leading-relaxed">
-                            "Nada a reclamar, indico pra quem precisar fazer qualquer <strong class="font-semibold text-white">serviço</strong> no seu <strong class="font-semibold text-white">veículo</strong>."
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-brand-border/60">
-                        <div class="w-10 h-10 rounded-full bg-brand-orange/20 text-brand-orange font-bold flex items-center justify-center">
-                            C
-                        </div>
                         <div>
-                            <h5 class="text-sm font-bold text-white">Cliente Verificado</h5>
-                            <span class="text-xs text-gray-400">Google Maps</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Depoimento 2 -->
-                <div class="bg-brand-card p-6 rounded-2xl border border-brand-border hover:border-brand-orange/50 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-1 text-amber-400 mb-4">
-                            ★★★★★
-                        </div>
-                        <p class="text-gray-200 italic font-light text-base leading-relaxed">
-                            "Mecânicos super competentes ,muito atenciosos, bom <strong class="font-semibold text-white">profissionais</strong>."
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-brand-border/60">
-                        <div class="w-10 h-10 rounded-full bg-brand-orange/20 text-brand-orange font-bold flex items-center justify-center">
-                            M
-                        </div>
-                        <div>
-                            <h5 class="text-sm font-bold text-white">Cliente Verificada</h5>
-                            <span class="text-xs text-gray-400">Google Maps</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Depoimento 3 -->
-                <div class="bg-brand-card p-6 rounded-2xl border border-brand-border hover:border-brand-orange/50 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-1 text-amber-400 mb-4">
-                            ★★★★★
-                        </div>
-                        <p class="text-gray-200 italic font-light text-base leading-relaxed">
-                            "Já tinha levado meu <strong class="font-semibold text-white">carro</strong> em vários <strong class="font-semibold text-white">lugares</strong> e <strong class="font-semibold text-white">ninguém</strong> resolveu."
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-brand-border/60">
-                        <div class="w-10 h-10 rounded-full gradient-orange text-white font-bold flex items-center justify-center">
-                            G
-                        </div>
-                        <div>
-                            <h5 class="text-sm font-bold text-white">Cliente Verificado</h5>
-                            <span class="text-xs text-gray-400">Google Maps</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- INFORMAÇÕES DE CONTATO & LOCALIZAÇÃO (FOTO 3) -->
-    <section id="localizacao" class="py-20 bg-brand-card relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Info Column -->
-                <div class="lg:col-span-6 space-y-8">
-                    <div>
-                        <span class="text-brand-orange text-xs font-bold uppercase tracking-widest">Venha nos visitar</span>
-                        <h2 class="font-heading text-3xl sm:text-4xl font-black text-white mt-1">
-                            Localização & Contato
-                        </h2>
-                        <p class="text-gray-400 mt-2">
-                            Oficina estruturada e pronta para atender seu veículo com a máxima eficiência em Curitiba.
-                        </p>
-                    </div>
-
-                    <div class="space-y-6">
-                        <!-- Endereço -->
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-brand-dark border border-brand-border">
-                            <div class="w-12 h-12 rounded-lg bg-brand-orange/10 flex items-center justify-center text-brand-orange text-xl shrink-0">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-base">Endereço Completo</h4>
-                                <p class="text-gray-300 text-sm mt-0.5">R. Clevelândia, 07 - Sítio Cercado</p>
-                                <p class="text-gray-400 text-xs">Curitiba - PR, 85530-000</p>
-                                <span class="inline-block mt-2 text-xs font-mono bg-brand-border px-2 py-0.5 rounded text-gray-300">Plus Code: FP7J+97 Sítio Cercado</span>
-                            </div>
-                        </div>
-
-                        <!-- Telefone / WhatsApp -->
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-brand-dark border border-brand-border">
-                            <div class="w-12 h-12 rounded-lg bg-brand-orange/10 flex items-center justify-center text-brand-orange text-xl shrink-0">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-base">Telefone & WhatsApp</h4>
-                                <p class="text-gray-300 text-sm mt-0.5">(41) 98866-0131</p>
-                                <p class="text-xs text-gray-400 mt-1">Atendimento rápido para dúvidas e orçamentos</p>
-                            </div>
-                        </div>
-
-                        <!-- Horários -->
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-brand-dark border border-brand-border">
-                            <div class="w-12 h-12 rounded-lg bg-brand-orange/10 flex items-center justify-center text-brand-orange text-xl shrink-0">
-                                <i class="fa-regular fa-clock"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-base">Horário de Funcionamento</h4>
-                                <p class="text-gray-300 text-sm mt-0.5">Segunda a Sexta-feira: Abre às 08:00</p>
-                                <p class="text-xs text-emerald-400 mt-1 font-semibold flex items-center gap-1">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Pronto para te atender
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Botão Rotas -->
-                    <div>
-                        <a href="https://maps.google.com/?q=R.+Clevelândia,+07+-+Sítio+Cercado,+Curitiba+-+PR,+85530-000" 
-                           target="_blank" 
-                           class="gradient-orange text-white font-bold py-4 px-8 rounded-xl shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-3 w-full sm:w-auto">
-                            <i class="fa-solid fa-route text-xl"></i>
-                            Traçar Rota no Google Maps
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Visual Card Map Mockup -->
-                <div class="lg:col-span-6">
-                    <div class="bg-brand-dark border border-brand-border rounded-2xl p-6 shadow-2xl relative overflow-hidden">
-                        <div class="flex items-center justify-between pb-4 border-b border-brand-border mb-4">
-                            <span class="text-sm font-bold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-map-pin text-brand-orange"></i> Sítio Cercado, Curitiba - PR
+                            <span class="text-brand-orange text-xs font-extrabold uppercase tracking-widest">
+                                Localização e Horário
                             </span>
-                            <span class="text-xs text-gray-400">1426 Oficina Mecânica</span>
+                            <h2 class="font-heading text-3xl sm:text-4xl font-black text-white mt-1">
+                                1426 Oficina Mecânica
+                            </h2>
+                            <p class="text-gray-400 text-sm sm:text-base mt-2">
+                                Confira o endereço, Plus Code, telefone de contato e horário informado no perfil da oficina.
+                            </p>
                         </div>
 
-                        <!-- Custom Map Styling representation -->
-                        <div class="relative w-full h-80 bg-slate-900 rounded-xl overflow-hidden border border-brand-border flex items-center justify-center">
-                            <!-- Background Map Art -->
-                            <div class="absolute inset-0 opacity-20 bg-grid-pattern"></div>
-                            
-                            <!-- Location Marker Pulse -->
-                            <div class="relative z-10 text-center">
-                                <div class="w-16 h-16 mx-auto mb-3 rounded-full gradient-orange flex items-center justify-center text-white text-2xl shadow-2xl animate-bounce">
-                                    <i class="fa-solid fa-wrench"></i>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Endereço -->
+                            <div class="sm:col-span-2 bg-brand-card border border-brand-border rounded-2xl p-5 flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
                                 </div>
-                                <div class="bg-brand-card/90 backdrop-blur border border-brand-border px-4 py-2 rounded-xl text-center shadow-xl">
-                                    <p class="text-white font-bold text-sm">1426 Oficina Mecânica</p>
-                                    <p class="text-gray-400 text-xs">R. Clevelândia, 07</p>
+                                <div class="space-y-1">
+                                    <h3 class="text-xs uppercase tracking-wider font-bold text-gray-400">Endereço</h3>
+                                    <p id="endereco-texto" class="text-white font-semibold text-sm sm:text-base">
+                                        R. Clevelândia, 07 - Sítio Cercado, Curitiba - PR, 85530-000
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-brand-orange font-mono font-semibold">
+                                        Plus Code: FP7J+97 Sítio Cercado, Curitiba - PR
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Horário -->
+                            <div class="bg-brand-card border border-brand-border rounded-2xl p-5 flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs uppercase tracking-wider font-bold text-gray-400">Horário</h3>
+                                    <p class="text-white font-semibold text-sm sm:text-base mt-0.5">
+                                        Fechado · Abre seg. às 08:00
+                                    </p>
+                                    <p class="text-xs text-gray-400 mt-1">Conforme informação exibida no Google Maps</p>
+                                </div>
+                            </div>
+
+                            <!-- Telefone / WhatsApp -->
+                            <div class="bg-brand-card border border-brand-border rounded-2xl p-5 flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs uppercase tracking-wider font-bold text-gray-400">Telefone / WhatsApp</h3>
+                                    <a href="tel:41988660131" class="block text-white hover:text-brand-orange font-bold text-base mt-0.5 transition-colors">
+                                        (41) 98866-0131
+                                    </a>
+                                    <a href="https://wa.me/5541988660131" target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-1.5 text-xs text-brand-orange hover:underline mt-1">
+                                        <i class="fa-brands fa-whatsapp"></i> Abrir conversa no WhatsApp
+                                    </a>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="mt-4 p-4 rounded-xl bg-brand-card border border-brand-border text-xs text-gray-400 flex items-center justify-between">
-                            <span>Acessibilidade: Entrada com acessibilidade</span>
-                            <i class="fa-solid fa-wheelchair text-brand-orange text-base"></i>
+                        <!-- Botões de Rota e Copiar Endereço -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-1">
+                            <a href="https://www.google.com/maps/search/?api=1&query=FP7J%2B97%20S%C3%ADtio%20Cercado%2C%20Curitiba%20-%20PR%20R.%20Clevel%C3%A2ndia%2C%2007%2C%2085530-000"
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex-1 gradient-orange text-white font-bold py-4 px-6 rounded-xl glow-orange hover:brightness-110 transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                                <i class="fa-solid fa-route text-lg"></i>
+                                <span>Abrir Rotas no Google Maps</span>
+                            </a>
+
+                            <button id="btn-copiar-endereco" type="button"
+                                    class="flex-1 bg-brand-card hover:bg-brand-border text-white font-semibold py-4 px-6 rounded-xl border border-brand-border transition-colors flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                                <i class="fa-regular fa-copy text-brand-orange text-lg"></i>
+                                <span>Copiar Endereço</span>
+                            </button>
+                        </div>
+
+                        <p id="feedback-endereco" class="hidden text-xs sm:text-sm text-emerald-400 font-medium"></p>
+                    </div>
+
+                    <!-- Card de referência visual do ponto -->
+                    <div class="lg:col-span-5 bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-7 space-y-5 shadow-xl">
+                        <div class="flex items-center justify-between border-b border-brand-border pb-4">
+                            <span class="text-sm font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-map-pin text-brand-orange"></i>
+                                Ponto de Referência
+                            </span>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-gray-300 font-mono">
+                                FP7J+97
+                            </span>
+                        </div>
+
+                        <div class="relative h-56 rounded-xl bg-brand-dark border border-brand-border bg-grid-pattern flex flex-col items-center justify-center p-5 text-center">
+                            <div class="w-14 h-14 rounded-full gradient-orange text-white flex items-center justify-center text-2xl shadow-lg mb-3">
+                                <i class="fa-solid fa-wrench"></i>
+                            </div>
+                            <p class="font-heading font-black text-white text-base">1426 Oficina Mecânica</p>
+                            <p class="text-xs text-gray-300 mt-1">R. Clevelândia, 07 - Sítio Cercado</p>
+                            <p class="text-xs text-gray-400">Curitiba - PR, 85530-000</p>
+                        </div>
+
+                        <div class="bg-brand-dark rounded-xl p-4 border border-brand-border text-xs text-gray-300 space-y-1.5">
+                            <p class="font-semibold text-white">Resumo do atendimento:</p>
+                            <p>• Horário: Fechado · Abre seg. às 08:00</p>
+                            <p>• Telefone / WhatsApp: (41) 98866-0131</p>
+                            <p>• Destaque: Um elevador exclusivo só para serviços express</p>
                         </div>
                     </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. RODAPÉ COMPLETO -->
+    <footer class="bg-brand-card border-t border-brand-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-brand-border/80">
+
+                <!-- Identidade -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-brand-orange text-white font-heading font-black text-sm">
+                            1426
+                        </span>
+                        <span class="font-heading font-extrabold text-white text-base uppercase">
+                            1426 Oficina Mecânica
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        Atendimentos Express com um elevador exclusivo só para serviços express: Praticidade, Rapidez e Qualidade de Sempre.
+                    </p>
+                </div>
+
+                <!-- Navegação rápida -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-brand-orange">Navegação</h3>
+                    <ul class="space-y-1.5 text-sm text-gray-300">
+                        <li><a href="#inicio" class="hover:text-brand-orange transition-colors">Início</a></li>
+                        <li><a href="#express" class="hover:text-brand-orange transition-colors">Atendimento Express</a></li>
+                        <li><a href="#avaliacoes" class="hover:text-brand-orange transition-colors">Avaliações (5,0 ★ • 74 avaliações)</a></li>
+                        <li><a href="#orcamento" class="hover:text-brand-orange transition-colors">Orçamento Rápido</a></li>
+                        <li><a href="#localizacao" class="hover:text-brand-orange transition-colors">Localização</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato e endereço -->
+                <div class="space-y-2 text-xs sm:text-sm text-gray-300">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-brand-orange">Contato & Endereço</h3>
+                    <p>R. Clevelândia, 07 - Sítio Cercado, Curitiba - PR, 85530-000</p>
+                    <p class="text-gray-400 font-mono text-xs">Plus Code: FP7J+97 Sítio Cercado, Curitiba - PR</p>
+                    <p>Telefone / WhatsApp: <a href="https://wa.me/5541988660131" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-brand-orange">(41) 98866-0131</a></p>
+                    <p class="text-gray-400">Fechado · Abre seg. às 08:00</p>
                 </div>
 
             </div>
-        </div>
-    </section>
 
-    <!-- FOOTER -->
-    <footer id="contato" class="bg-brand-dark border-t border-brand-border py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                
-                <!-- Logo -->
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange font-bold">
-                        1426
-                    </div>
-                    <div>
-                        <p class="font-heading font-black text-white text-lg">1426 OFICINA MECÂNICA</p>
-                        <p class="text-xs text-gray-400">Serviços automotivos com precisão e agilidade em Curitiba</p>
-                    </div>
-                </div>
-
-                <!-- Nav links -->
-                <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
-                    <a href="#express" class="hover:text-brand-orange transition-colors">Atendimento Express</a>
-                    <a href="#avaliacoes" class="hover:text-brand-orange transition-colors">Avaliações</a>
-                    <a href="#localizacao" class="hover:text-brand-orange transition-colors">Como Chegar</a>
-                </div>
-
-                <!-- Copyright -->
-                <p class="text-xs text-gray-400 text-center md:text-right">
-                    © 2026 1426 Oficina Mecânica. Todos os direitos reservados.
-                </p>
-
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+                <p>© 2026 1426 Oficina Mecânica. Todos os direitos reservados.</p>
+                <p>Sítio Cercado • Curitiba - PR</p>
             </div>
         </div>
     </footer>
 
-    <!-- BOTÃO FLUTUANTE DE WHATSAPP -->
-    <a href="https://wa.me/5541988660131?text=Olá!%20Estou%20no%20site%20da%201426%20Oficina%20Mecânica%20e%20gostaria%20de%20mais%20informações." 
-       target="_blank" 
-       aria-label="Falar no WhatsApp" 
-       class="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xl transition-all hover:scale-110 glow-orange">
-        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="https://wa.me/5541988660131?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%201426%20Oficina%20Mec%C3%A2nica."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Falar com a 1426 Oficina Mecânica no WhatsApp"
+       class="fixed bottom-5 right-5 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
     </a>
 
-    <!-- SCRIPTS -->
     <script>
-        // Toggle Menu Mobile
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+        (function () {
+            // Controle do menu responsivo mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+            if (mobileMenuBtn && mobileMenu && mobileMenuIcon) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+                    mobileMenuIcon.className = isHidden
+                        ? 'fa-solid fa-xmark text-xl'
+                        : 'fa-solid fa-bars text-xl';
+                });
 
-        // Fechar menu ao clicar num link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+                mobileNavLinks.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        mobileMenuIcon.className = 'fa-solid fa-bars text-xl';
+                    });
+                });
+            }
+
+            // Montagem dinâmica da mensagem de orçamento / agendamento para WhatsApp
+            const nomeInput = document.getElementById('cliente-nome');
+            const veiculoInput = document.getElementById('cliente-veiculo');
+            const tipoSelect = document.getElementById('tipo-atendimento');
+            const obsInput = document.getElementById('cliente-observacao');
+            const previaEl = document.getElementById('mensagem-previa');
+            const enviarLink = document.getElementById('btn-enviar-whatsapp');
+            const copiarMsgBtn = document.getElementById('btn-copiar-mensagem');
+            const feedbackCopia = document.getElementById('feedback-copia');
+
+            const WHATSAPP_NUMBER = '5541988660131';
+
+            function montarMensagem() {
+                const nome = nomeInput && nomeInput.value.trim() ? nomeInput.value.trim() : 'Não informado';
+                const veiculo = veiculoInput && veiculoInput.value.trim() ? veiculoInput.value.trim() : 'Não informado';
+                const tipo = tipoSelect ? tipoSelect.value : 'Atendimento Express';
+                const obs = obsInput && obsInput.value.trim() ? obsInput.value.trim() : '';
+
+                let texto =
+                    'Olá! Vim pelo site da 1426 Oficina Mecânica.\n' +
+                    'Nome: ' + nome + '\n' +
+                    'Veículo: ' + veiculo + '\n' +
+                    'Tipo de atendimento: ' + tipo;
+
+                if (obs) {
+                    texto += '\nObservação: ' + obs;
+                }
+
+                return texto;
+            }
+
+            function atualizarPreviaELink() {
+                const mensagem = montarMensagem();
+                if (previaEl) {
+                    previaEl.textContent = mensagem;
+                }
+                if (enviarLink) {
+                    enviarLink.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mensagem);
+                }
+            }
+
+            [nomeInput, veiculoInput, tipoSelect, obsInput].forEach(function (campo) {
+                if (campo) {
+                    campo.addEventListener('input', atualizarPreviaELink);
+                    campo.addEventListener('change', atualizarPreviaELink);
+                }
             });
-        });
+
+            // Função auxiliar de cópia compatível com navegadores e iframes
+            function copiarTexto(texto, feedbackElement, mensagemSucesso) {
+                if (!feedbackElement) return;
+
+                try {
+                    const tempTextarea = document.createElement('textarea');
+                    tempTextarea.value = texto;
+                    tempTextarea.setAttribute('readonly', '');
+                    tempTextarea.style.position = 'absolute';
+                    tempTextarea.style.left = '-9999px';
+                    document.body.appendChild(tempTextarea);
+                    tempTextarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempTextarea);
+
+                    feedbackElement.textContent = mensagemSucesso;
+                    feedbackElement.classList.remove('hidden');
+                } catch (err) {
+                    feedbackElement.textContent = 'Não foi possível copiar automaticamente. Selecione o texto manualmente.';
+                    feedbackElement.classList.remove('hidden');
+                }
+            }
+
+            if (copiarMsgBtn) {
+                copiarMsgBtn.addEventListener('click', function () {
+                    copiarTexto(
+                        montarMensagem(),
+                        feedbackCopia,
+                        'Mensagem copiada! Agora é só colar no WhatsApp (41) 98866-0131.'
+                    );
+                });
+            }
+
+            // Copiar endereço completo da oficina
+            const copiarEnderecoBtn = document.getElementById('btn-copiar-endereco');
+            const feedbackEndereco = document.getElementById('feedback-endereco');
+            const enderecoCompleto = 'R. Clevelândia, 07 - Sítio Cercado, Curitiba - PR, 85530-000 (Plus Code: FP7J+97)';
+
+            if (copiarEnderecoBtn) {
+                copiarEnderecoBtn.addEventListener('click', function () {
+                    copiarTexto(
+                        enderecoCompleto,
+                        feedbackEndereco,
+                        'Endereço copiado para a área de transferência!'
+                    );
+                });
+            }
+
+            // Inicializa a prévia ao carregar a página
+            atualizarPreviaELink();
+        })();
     </script>
 </body>
 </html>
+```
